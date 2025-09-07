@@ -95,10 +95,11 @@
 
     <!-- css -->
     <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
   </head>
   <body>
-    <!-- header -->
-    <header class=" ">
+    <!-- header PC -->
+    <header class="header">
       <div class="header__container">
         <div class="header__inner">
           <!-- logo -->
@@ -112,12 +113,14 @@
             </div>
             <a href="#!" class="header-logo__mail">hi@arif.interactive</a>
           </div>
+
           <!-- avatar -->
           <img
             src="./assets/img/header-avatar.png"
             alt=""
             class="header__avatar"
           />
+
           <!-- navbar -->
           <div class="navbar">
             <ul class="navbar__list">
@@ -133,9 +136,89 @@
               <li class="navbar__item">Container</li>
             </ul>
           </div>
+
+          <!-- table-mobile menu -->
+          <label for="menu-checkbox" class="toggle-menu">
+            <!-- logo -->
+            <div class="toggle__logo">
+              <img
+                src="./assets/img/logo.png"
+                alt=""
+                class="toggle-logo__img"
+              />
+            </div>
+            <a href="#!" class="header-logo__mail toggle-logo__mail"
+              >hi@arif.interactive</a
+            >
+            <!-- tab 3 -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="34"
+              height="34"
+              viewBox="0 0 34 34"
+              fill="none"
+            >
+              <circle opacity="0.2" cx="17" cy="17" r="16" stroke="#5d3bee" />
+              <path
+                d="M10 20H25"
+                stroke="#5D3BEE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M10 14H25"
+                stroke="#5D3BEE"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </label>
         </div>
       </div>
     </header>
+
+    <!--table-mobile/HEADER  -->
+    <header class="mobile-header">
+      <input
+        type="checkbox"
+        name=""
+        id="menu-checkbox"
+        class="menu-checkbox"
+        hidden
+      />
+
+      <!-- overlay -->
+      <label for="menu-checkbox" class="menu-overlay"></label>
+
+      <!-- menu content -->
+      <div class="menu-drawer">
+        <div class="menu-drawer__action">
+          <a href="#!">
+            <img src="./assets/img/logo.png" alt="" class="toggle-logo__img" />
+          </a>
+
+          <!-- icon x -->
+          <label for="menu-checkbox">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+              <path
+                d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"
+              />
+            </svg>
+          </label>
+        </div>
+
+        <!-- navbar -->
+        <ul class="navbar__link">
+          <li><a href="#!">Project</a></li>
+          <li><a href="">Journey</a></li>
+          <li><a href="">Service</a></li>
+          <li><a href="">Container</a></li>
+        </ul>
+      </div>
+    </header>
+
     <!-- hero -->
     <section class="hero">
       <div class="container">
@@ -174,7 +257,7 @@
     </section>
 
     <!-- main -->
-    <main style="height: 9000px">
+    <main>
       <!-- cliens -->
       <section class="clients">
         <div class="container">
@@ -278,7 +361,7 @@
             <!-- bottom -->
             <div class="specialty__bottom">
               <!-- item1 -->
-              <div class="specialty-bottom__item">
+              <div class="specialty-bottom__item responsive-specialty__item1">
                 <img
                   src="./assets/icon/led.svg"
                   alt=""
@@ -291,7 +374,7 @@
                 </p>
               </div>
               <!-- item2 -->
-              <div class="specialty-bottom__item">
+              <div class="specialty-bottom__item responsive-specialty__item2">
                 <img
                   src="./assets/icon/led.svg"
                   alt=""
@@ -304,7 +387,7 @@
                 </p>
               </div>
               <!-- item3 -->
-              <div class="specialty-bottom__item">
+              <div class="specialty-bottom__item responsive-specialty__item3">
                 <img
                   src="./assets/icon/led.svg"
                   alt=""
@@ -316,6 +399,11 @@
                   solor ut elementum turpis.
                 </p>
               </div>
+            </div>
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot dot--active"></div>
+              <div class="dot"></div>
             </div>
           </div>
         </div>
@@ -363,7 +451,7 @@
               <div class="projects__item">
                 <!-- left item -->
                 <div class="projects-item__left">
-                  <h3 class="projects-item__heading">Oculus Website</h3>
+                  <h3 class="projects-item__heading">Banking App</h3>
                   <p class="projects-item__desc">
                     Lorem ipsum dolor amet, consectetur adipiscing st elit.
                   </p>
@@ -430,7 +518,7 @@
         </div>
       </section>
 
-      <!-- design -->
+      <!-- designs -->
       <section class="design">
         <div class="container">
           <div class="design__inner">
@@ -479,12 +567,320 @@
                 <a href="" class="btn design-video__btn">Intro Video</a>
               </div>
             </div>
-
-            <!-- top -->
-            <div class="design__top"></div>
           </div>
         </div>
       </section>
+
+      <!-- Feedback -->
+      <section class="feedback">
+        <div class="container">
+          <div class="feedback__inner">
+            <div class="feedback__decor">
+              <img
+                src="./assets/img/hero-deco-small.png"
+                alt="feedback decor right"
+                class="feedback-decor feedback-decor--left"
+              />
+              <img
+                src="./assets/img/hero-deco-small.png"
+                alt="feedback decor right"
+                class="feedback-decor feedback-decor--right"
+              />
+            </div>
+            <h2 class="feedback-item__heading">What people says</h2>
+            <p class="feedback-item__desc">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. In urna,
+              non nisl tincidunt ut elementum turpis.
+            </p>
+            <!-- item1 -->
+            <div class="feedback__item">
+              <p class="feedback-item__cmt">
+                “Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+                cupidatat non proident, sunt in culpa.”
+              </p>
+              <div class="feedback__use">
+                <div class="feedback-use__top">
+                  <img
+                    src="./assets/icon/feadback-use.svg"
+                    alt=""
+                    class="feedback-use__img"
+                  />
+                  <h3 class="feedback-use__heading">Joe Elia</h3>
+                </div>
+                <p class="feedback-use__desc">
+                  User Interface Design at PCL Lab
+                </p>
+              </div>
+              <p></p>
+            </div>
+            <!-- dot -->
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot dot--active"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- questions * -->
+      <section class="questions">
+        <div class="container">
+          <div class="questions__inner">
+            <h3 class="question__heading">
+              A few questions <span class="break">clients normally ask me</span>
+            </h3>
+
+            <!-- questions__checked -->
+            <div class="questions__checked">
+              <!-- item1 -->
+              <div class="questions-checked__item">
+                <input
+                  type="checkbox"
+                  id="questions__click"
+                  class="questions-item__click"
+                />
+
+                <label
+                  for="questions__click"
+                  class="questions-checked__heading"
+                >
+                  What is your hourly rate?
+                </label>
+
+                <div class="question__content">
+                  <p class="questions-checked__desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </p>
+                </div>
+              </div>
+
+              <!-- item2 -->
+              <div class="questions-checked__item">
+                <input
+                  type="checkbox"
+                  id="questions__click2"
+                  class="questions-item__click"
+                />
+
+                <label
+                  for="questions__click2"
+                  class="questions-checked__heading"
+                >
+                  What type of projects do you take on?
+                </label>
+
+                <div class="question__content">
+                  <p class="questions-checked__desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </p>
+                </div>
+              </div>
+
+              <!-- item3 -->
+              <div class="questions-checked__item">
+                <input
+                  type="checkbox"
+                  id="questions__click3"
+                  class="questions-item__click"
+                />
+
+                <label
+                  for="questions__click3"
+                  class="questions-checked__heading"
+                >
+                  How do you charge for projects ?
+                </label>
+
+                <div class="question__content">
+                  <p class="questions-checked__desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </p>
+                </div>
+              </div>
+
+              <!-- item4 -->
+              <div class="questions-checked__item">
+                <input
+                  type="checkbox"
+                  id="questions__click4"
+                  class="questions-item__click"
+                />
+
+                <label
+                  for="questions__click4"
+                  class="questions-checked__heading"
+                >
+                  What time-zone do you work in?
+                </label>
+
+                <div class="question__content">
+                  <p class="questions-checked__desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </p>
+                </div>
+              </div>
+
+              <!-- item5 -->
+              <div class="questions-checked__item">
+                <input
+                  type="checkbox"
+                  id="questions__click5"
+                  class="questions-item__click"
+                />
+
+                <label
+                  for="questions__click5"
+                  class="questions-checked__heading"
+                >
+                  How often can we communicate?
+                </label>
+
+                <div class="question__content">
+                  <p class="questions-checked__desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- atmosphere -->
+      <section class="atmosphere">
+        <div class="container">
+          <div class="atmosphere__inner">
+            <!-- top -->
+            <div class="atmosphere__top">
+              <h2 class="atmosphere__heading">My atmosphere</h2>
+              <p class="atmosphere__desc">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. In
+                urna, non nisl tincidunt ut elementum turpis.
+              </p>
+              <a href="" class="atmosphere__link">@interaction_arif</a>
+            </div>
+            <!-- bottom -->
+            <div class="atmosphere__bottom">
+              <!-- item1 -->
+              <div class="atmosphere__item">
+                <img
+                  src="./assets/img/atmosphere1.png"
+                  alt=""
+                  class="atmosphere-item__img atmosphere-item__img1"
+                />
+              </div>
+
+              <!-- item2 -->
+              <div class="atmosphere__item">
+                <img
+                  src="./assets/img/atmosphere2.png"
+                  alt=""
+                  class="atmosphere-item__img atmosphere-item__img2"
+                />
+              </div>
+
+              <!-- item3 -->
+              <div class="atmosphere__item">
+                <img
+                  src="./assets/img/atmosphere3.png"
+                  alt=""
+                  class="atmosphere-item__img atmosphere-item__img3"
+                />
+              </div>
+            </div>
+
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot dot--active"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- slogan -->
+      <section class="slogan">
+        <div class="header__container">
+          <div class="slogan__inner">
+            <img src="./assets/icon/slogan__icon" alt="" class="slogan__icon" />
+            <h2 class="slogan__heading">Got a project? Let's talk</h2>
+            <p class="slogan__desc">
+              Lorem ipsum dolor sic or tenetur itaque quisquam iste, m .
+              Exercitationem tempore a m cum necessitatibus ad?
+            </p>
+            <a href="" class="btn slogan__btn">Book a Call</a>
+            <div class="slogan__decor">
+              <img
+                src="./assets/img/hero-deco-small.png"
+                alt="slogan decor right"
+                class="slogan-decor slogan-decor--left"
+              />
+              <img
+                src="./assets/img/slogan__decor-mid.svg"
+                alt="slogan decor right"
+                class="slogan-decor slogan-decor--mid"
+              />
+              <img
+                src="./assets/img/hero-deco-small.png"
+                alt="slogan decor right"
+                class="slogan-decor slogan-decor--right"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- translate -->
+      <footer class="translate">
+        <div class="header__container">
+          <div class="translate__inner">
+            <!-- logo -->
+            <div class="translate__logo">
+              <div class="translate-logo__inner">
+                <img
+                  src="./assets/img/logo.png"
+                  alt=""
+                  class="translate-logo__img"
+                />
+              </div>
+              <a href="#!" class="translate-logo__mail">hi@arif.interactive</a>
+            </div>
+            <!-- avatar -->
+            <img
+              src="./assets/img/header-avatar.png"
+              alt=""
+              class="translate__avatar"
+            />
+            <!-- navbar -->
+            <ul class="footer__link">
+              <li><a href="#!">Project</a></li>
+              <li><a href="">Journey</a></li>
+              <li><a href="">Service</a></li>
+              <li><a href="">Container</a></li>
+            </ul>
+          </div>
+          <!--   bottom -->
+          <div class="translate__bottom">
+            <p class="translate-bottom__desc">
+              ©interactiveArif 2021. All rights reserved.
+            </p>
+            <div class="translate-bottom__right">
+              <a href="#!" class="translate-bottom__desc">Privacy Policy</a>
+              <a
+                href="#!"
+                class="translate-bottom__desc translate-bottom__action"
+                >Privacy Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
     </main>
   </body>
 </html>

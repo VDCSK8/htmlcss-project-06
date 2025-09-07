@@ -9,6 +9,12 @@ html {
 body {
   font-style: 1.6rem;
   font-family: "Open Sans", sans-serif;
+  padding-top: 120px;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 /* common */
@@ -68,15 +74,22 @@ button {
 
 /*================================ header */
 header {
-  padding: 20px 0 40px 0;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  background: #fbfaff;
+
   width: 100%;
   background: #fbfaff;
 }
+
 .header__inner {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
+  padding-top: 20px;
 }
+
 .header__logo {
   display: flex;
   align-items: center;
@@ -149,6 +162,7 @@ header {
 
 .hero-left__img {
   z-index: 2;
+  /* width: 100%; */
 }
 
 .hero__left::after {
@@ -156,11 +170,12 @@ header {
   content: url(../img/hero-decor.png);
   left: -210px;
   top: -77px;
+  /* width: 100%; */
 }
 
 /* hero__right */
 .hero__right {
-  margin-left: 100px;
+  /* margin-left: 100px; */
 }
 
 .hero__heading {
@@ -268,9 +283,8 @@ header {
   border-radius: 50%;
 }
 
-/* =======================specialities */
+/* ==============================specialities */
 .specialty {
-  /* width: 100%; */
   margin-top: 145px;
 }
 
@@ -280,6 +294,7 @@ header {
 }
 
 .specialty__heading {
+  font-size: 32px;
   color: #080415;
   font-size: 56px;
   font-weight: 500;
@@ -307,11 +322,9 @@ header {
 }
 
 .specialty-bottom__item {
-  max-width: 370px;
-
+  width: 100%;
   padding: 33px 43px;
   background: #fbfaff;
-
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -327,19 +340,18 @@ header {
 
 .specialty-bottom__heading {
   color: #080415;
-  font-size: 32px;
+  font-size: 23px;
   font-weight: 500;
-  line-height: 40px;
   margin-top: 22px;
   margin-bottom: 15px;
 }
 
 .specialty-bottom__desc {
-  width: 285px;
+  width: auto; /* Tự động co giãn theo container */
   color: #51586a;
-  font-size: 18px;
+  font-size: 1.2vw; /* Sử dụng đơn vị vw để font nhỏ lại theo màn hình */
   font-weight: 400;
-  line-height: 30px;
+  line-height: 1.8vw; /* Line-height cũng co giãn theo */
 }
 
 /* ================================projects */
@@ -383,6 +395,7 @@ header {
 
 /* projects__bottom */
 .projects__bottom {
+  width: 100%;
   display: grid;
   grid-template-columns: auto auto;
   column-gap: 30px;
@@ -391,6 +404,7 @@ header {
 
 .projects__item {
   display: flex;
+  flex: 1;
   padding: 23px;
   background: #fbfaff;
   align-items: center;
@@ -409,11 +423,11 @@ header {
 }
 
 .projects-item__heading {
-  width: 233px;
+  max-width: 233px;
   color: #080415;
-  font-size: 32px;
   font-weight: 500;
   line-height: 40px;
+  font-size: 24px;
 }
 
 .projects-item__desc {
@@ -429,7 +443,6 @@ header {
   color: #080415;
   font-family: "DM Sans";
   font-size: 18px;
-  font-style: normal;
   font-weight: 700;
   line-height: 30px; /* 166.667% */
   text-decoration-line: underline;
@@ -447,16 +460,21 @@ header {
 .projects-item__img {
   position: relative;
   z-index: 2;
+  width: 100%;
 }
 
 .projects-item__right::after {
-  position: absolute;
-  content: url(../img/projects-item__img-decor.png);
-  left: -119px;
-  bottom: -25px;
+  left: 34px;
+  bottom: 20px;
   z-index: 1;
-}
+  content: "";
+  position: absolute;
+  width: 100%; /* full chiều ngang khung */
+  height: 100%; /* full chiều cao khung */
+  background: url("../img/projects-item__img-decor.png");
 
+  background-size: cover;
+}
 /* btn */
 .project__item {
   width: 170px;
@@ -507,8 +525,9 @@ header {
 .design__statistics {
   display: flex;
   column-gap: 156px;
+  width: 100%;
 
-  width: 946px;
+  max-width: 946px;
   height: 146px;
   justify-content: center;
   align-items: center;
@@ -540,6 +559,12 @@ header {
   display: inline-block;
   position: relative;
 }
+.design__video {
+  z-index: 100;
+}
+.design-video__img {
+  width: 100%;
+}
 
 .design-video__btn {
   position: absolute;
@@ -561,4 +586,421 @@ header {
 .design-video__start:hover {
   opacity: 0.9;
   background: rgb(214, 212, 212);
+}
+
+/* ======================================================feedback*/
+.feedback {
+  background: #fbfaff;
+  padding: 473px 0 74px 0;
+  margin-top: -323px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.feedback__inner {
+  text-align: center;
+}
+
+.feedback-decor--left {
+  position: absolute;
+  left: -127px;
+  bottom: 0;
+}
+.feedback-decor--right {
+  position: absolute;
+  right: -68px;
+  bottom: 0;
+}
+
+.feedback-item__heading {
+  margin-left: auto;
+  margin-right: auto;
+  color: #080415;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 66px;
+}
+
+.feedback-item__desc {
+  margin-top: 10px;
+  margin-bottom: 60px;
+  margin-left: auto;
+  margin-right: auto;
+
+  max-width: 570px;
+  width: 100%;
+
+  color: #51586a;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.feedback-item__cmt {
+  margin-left: auto;
+  margin-right: auto;
+  width: 679px;
+  color: #51586a;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 36px;
+}
+
+.feedback-use__top {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  gap: 14px;
+}
+
+.feedback-use__img {
+  width: 40px;
+  height: 40px;
+}
+
+.feedback-use__heading {
+  color: #080415;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.feedback-use__desc {
+  color: #51586a;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 29px;
+}
+
+/* dots */
+.dots {
+  z-index: 1;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  background: #79787c;
+  border-radius: 50%;
+  opacity: 0.2;
+  transition: 0.2s;
+}
+
+.dot--active,
+.dot:hover {
+  background: #5d3bee;
+  opacity: 1;
+  outline: 1px solid #5d3bee;
+  outline-offset: 2px;
+}
+
+/* ============================================================questions=================================================== */
+.questions {
+  width: 100%;
+  margin-top: 95px;
+  color: #080415;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 66px;
+}
+
+.questions__checked {
+  margin-top: 80px;
+}
+
+.questions-checked__item {
+  max-width: 1009px;
+  border-bottom: 2px solid #08182f;
+  padding: 10px 0;
+  margin: 30px 0;
+  transition: border-color 0.3s ease; /* chuyển màu mượt */
+}
+
+.questions__checked {
+  color: #080415;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -1.28px;
+}
+
+.questions-item__click {
+  display: none;
+}
+
+.questions-checked__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.3s ease;
+}
+
+.questions-checked__heading::after {
+  content: url(../icon/+.svg);
+  font-weight: bold;
+}
+
+.questions-item__click:checked + .questions-checked__heading::after {
+  content: url(../icon/-.svg);
+}
+
+/* khi checkbox checked thì đổi màu heading + border */
+.questions-item__click:checked + .questions-checked__heading {
+  color: #4f46e5; /* màu tím ví dụ */
+}
+.questions-checked__item:has(.questions-item__click:checked) {
+  border-color: #4f46e5;
+}
+
+/* nội dung ẩn/hiện */
+.question__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  color: #555;
+}
+
+.questions-item__click:checked ~ .question__content {
+  max-height: 100px; /* lớn hơn để đủ chỗ text */
+  opacity: 1;
+}
+
+.questions-checked__desc {
+  color: #51586a;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+/* ======================================atmosphere================================== */
+.atmosphere {
+  margin-top: 130px;
+}
+
+.atmosphere__inner {
+  text-align: center;
+}
+
+.atmosphere__top {
+  margin-bottom: 58px;
+}
+
+.atmosphere__heading {
+  color: #080415;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 66px;
+}
+
+.atmosphere__desc {
+  max-width: 528px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 30px;
+  color: #51586a;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.atmosphere__link {
+  color: #5d3bee;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -1.28px;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-underline-offset: auto;
+}
+
+.atmosphere__bottom {
+  max-width: 1170px;
+  display: grid;
+  grid-template-columns: auto auto auto;
+  column-gap: 10px;
+}
+
+.atmosphere__item {
+  overflow: hidden;
+  border-radius: 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+.atmosphere__item:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.atmosphere-item__img {
+  display: block;
+  border-radius: 10px;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+.atmosphere-item__img:hover {
+  transform: scale(1.1);
+}
+
+/* ===================================================slogan============================ */
+.slogan {
+  margin-top: 140px;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1330px;
+  height: 488px;
+}
+
+.slogan__inner {
+  background: #fbfaff;
+  text-align: center;
+
+  margin-left: auto;
+  margin-right: auto;
+  padding: 65px 0 65px 0;
+
+  overflow: hidden; /* ẩn phần decor thừa */
+}
+
+.slogan__heading {
+  margin-top: 20px;
+  color: #080415;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 66px;
+}
+
+.slogan__desc {
+  max-width: 570px;
+  margin-left: auto;
+  margin-right: auto;
+
+  color: #51586a;
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.slogan__btn {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 30px;
+}
+.slogan-decor {
+  max-width: 100%;
+}
+.slogan__decor {
+  position: relative;
+}
+
+.slogan-decor--left {
+  position: absolute;
+  bottom: 216px;
+  right: -188px;
+  transform: rotate(181deg);
+}
+
+.slogan-decor--right {
+  position: absolute;
+
+  left: -178px;
+  bottom: -62px;
+}
+
+.slogan-decor--mid {
+  position: absolute;
+  top: -395px; /* vẫn có thể chỉnh cao thấp */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/*================================ translate */
+.translate {
+  margin-top: 50px;
+  padding: 0px 0 40px 0;
+  width: 100%;
+  background: #fff;
+}
+
+.translate__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  border-bottom: 2px solid #0c0720;
+
+  /* đặt tên cho grid-area */
+  grid-template-areas: "logo avatar menu";
+}
+
+.translate__logo {
+  grid-area: logo;
+}
+.translate__avatar {
+  grid-area: avatar;
+}
+.footer__link {
+  grid-area: menu;
+}
+
+.translate__logo {
+  margin-left: 25px;
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.translate-logo__inner {
+  padding: 15px 11px;
+  border: 1px solid #5d3bee;
+  border-radius: 50%;
+}
+
+.translate-logo__mail {
+  width: 202px;
+  height: 33px;
+  color: #080415;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+}
+/* translate__avatar */
+.translate__avatar {
+  width: 100px;
+  height: 100px;
+  margin-left: 134px;
+}
+
+.translate__bottom {
+  margin-top: 18px;
+  max-width: 1200px;
+}
+
+.translate__bottom {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: space-between;
+}
+
+.translate-bottom__desc {
+  color: #525771;
+
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.translate-bottom__action {
+  padding-left: 20px;
+  border-left: 1px solid #525771;
+  margin-left: 20px;
 }
